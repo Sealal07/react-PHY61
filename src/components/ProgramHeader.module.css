@@ -1,0 +1,24 @@
+.header{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 20 24px;
+    border-bottom: 2px solid #1e293b;
+    background-color: #fff;
+}
+
+.title{
+    margin: 0;
+    font-size: 28px;
+    color: #07173d;
+}
+.counter{
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    font-weight: 600;
+}
