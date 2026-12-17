@@ -1,16 +1,36 @@
 import type { MovieSession } from "../types/movie";
 import styles from './MovieCard.module.css';
+import { useState } from "react"; 
 
 // пропсы (свойста) !обязательно типизируем
 interface MovieCardProps{
     movie: MovieSession;
     onSelectMovie: (title: string)=>void;
+    onHoverMovie?: (movie: MovieSession | null)=>void;
 }
 
 const MAX_HALL_SEATS = 30;
 
 // компонент карточки
-function MovieCard({movie, onSelectMovie}: MovieCardProps){
+function MovieCard({movie, onSelectMovie, onHoverMovie}: MovieCardProps){
+    // локальная отметка наведения на карточку
+    const [isHovered, setIsHovered] = useState(false);
+
+    // обработчик наведения на карточку
+    const handleMouseOver = (event: React.MouseEvent<HTMLElement>) => {
+        // предотвращаем лишнее срабатывание
+        if (event.currentTarget.contains(event.relatedTarget as Node)){
+            return;
+        }
+        setIsHovered(true);
+        onHoverMovie?.(movie);
+    }
+
+    //  возвращаем состояние при уходе курсора
+    const handleMouseLeave = () => {
+        setIsHovered(false);
+        onHoverMovie?.(null);
+    }
 
     const ratio = Math.max(0, Math.min(1, movie.seatsLeft / MAX_HALL_SEATS));
     const fillPercent = Math.round(ratio * 100);
@@ -23,7 +43,7 @@ function MovieCard({movie, onSelectMovie}: MovieCardProps){
     };
 
     return (
-        <article className={styles.card}>
+        <article className={`${styles.card} ${isHovered ? styles.cardHovered : ''}`} onMouseOver={handleMouseOver} onMouseLeave={handleMouseLeave} >
             <h3 className={styles.title}>{movie.title}</h3>
             <p className={styles.meta}>Режиссер: {movie.director}</p>
             <p className={styles.meta}>Сеанс: {movie.time}</p>
